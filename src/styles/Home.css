@@ -1,0 +1,304 @@
+.home-page {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.home-ambient {
+  position: absolute;
+  inset: 8% 6% auto auto;
+  width: clamp(160px, 28vw, 390px);
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 44% 56% 62% 38%;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent),
+    color-mix(in srgb, var(--color-surface-container-high) 70%, transparent);
+  filter: blur(0.2px);
+  opacity: 0.78;
+  animation: morph 12s ease-in-out infinite;
+}
+
+.home-container {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.profile-card {
+  position: relative;
+  width: min(100%, 390px);
+  min-height: 480px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--color-surface-container-high) 86%, transparent), transparent),
+    var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-2deg);
+}
+
+.profile-card::before {
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.4rem;
+  content: '';
+}
+
+.profile-image {
+  position: relative;
+  height: 100%;
+  min-height: 448px;
+  overflow: hidden;
+  border-radius: 1.45rem;
+}
+
+.profile-image::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.42), transparent 44%),
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 45%);
+  content: '';
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 448px;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.04);
+}
+
+.availability-chip {
+  position: absolute;
+  right: -0.85rem;
+  bottom: 2rem;
+  z-index: 2;
+  padding: 0.72rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-surface-container-high);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-text {
+  position: relative;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  color: var(--color-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.role-text {
+  margin-bottom: 1.4rem;
+  color: var(--color-primary);
+  font-size: clamp(1.18rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+}
+
+.bio-text {
+  max-width: 640px;
+  margin-bottom: 2rem;
+  color: var(--color-on-surface-variant);
+  font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.8rem;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface-container) 70%, transparent);
+  color: var(--color-on-surface-variant);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.social-links a:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-surface-container-high);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.hero-stat {
+  padding: 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.2rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-stat strong {
+  display: block;
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  line-height: 1;
+}
+
+.hero-stat span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator {
+  position: absolute;
+  right: clamp(1rem, 4vw, 4rem);
+  bottom: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: floatScroll 2.4s ease-in-out infinite;
+}
+
+.scroll-indicator svg {
+  color: var(--color-primary);
+}
+
+@keyframes floatScroll {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(0.45rem);
+  }
+}
+
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 44% 56% 62% 38%;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    border-radius: 62% 38% 46% 54%;
+    transform: translateY(1rem) rotate(8deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    width: min(100%, 320px);
+    min-height: 380px;
+    margin: 0 auto;
+  }
+
+  .profile-image,
+  .profile-image img {
+    min-height: 348px;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .bio-text {
+    margin-inline: auto;
+  }
+
+  .cta-buttons,
+  .social-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-page {
+    align-items: start;
+  }
+
+  .profile-card {
+    width: min(86vw, 260px);
+    min-height: 290px;
+    padding: 0.7rem;
+  }
+
+  .profile-image,
+  .profile-image img {
+    min-height: 264px;
+  }
+
+  .availability-chip {
+    right: 0.5rem;
+    bottom: 1rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+}

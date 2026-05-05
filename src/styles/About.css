@@ -1,0 +1,227 @@
+.about-page {
+  display: grid;
+  align-items: start;
+}
+
+.about-container {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.about-intro h1 {
+  margin-bottom: 0;
+}
+
+.about-copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-bio {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--card-bg);
+  color: var(--color-on-surface-variant);
+}
+
+.about-bio svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  color: var(--color-primary);
+}
+
+.tech-stack {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.tech-stack h2,
+.methodology h2 {
+  margin-bottom: 1.4rem;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stack-category {
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  padding: clamp(1.2rem, 2.4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.stack-category:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-border-strong);
+  background: var(--card-bg-hover);
+  box-shadow: var(--shadow-primary);
+}
+
+.stack-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
+  background: var(--color-surface-container-high);
+  color: var(--color-primary);
+  font-size: 1.35rem;
+}
+
+.stack-category h3 {
+  margin-bottom: 0.5rem;
+}
+
+.stack-category p {
+  margin-bottom: 1.4rem;
+  color: var(--color-on-surface-variant);
+}
+
+.stack-category ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-category li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem;
+  align-items: center;
+  color: var(--color-on-surface);
+}
+
+.skill-bullet {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.stack-category small {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.methodology {
+  margin-bottom: 1rem;
+}
+
+.methodology-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.methodology-text {
+  margin: 0;
+  padding: clamp(1.2rem, 2.4vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent),
+    var(--card-bg);
+  color: var(--color-on-surface-variant);
+  font-size: clamp(1rem, 1.7vw, 1.16rem);
+}
+
+.methodology-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat {
+  display: grid;
+  place-content: center;
+  min-height: 170px;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: var(--card-bg);
+  text-align: center;
+}
+
+.stat-number {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  margin-top: 0.55rem;
+  color: var(--color-on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1020px) {
+  .about-intro,
+  .methodology-content {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-category {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .about-bio {
+    padding: 0.9rem;
+  }
+
+  .stack-category li {
+    grid-template-columns: auto 1fr;
+  }
+
+  .stack-category small {
+    grid-column: 2;
+  }
+
+  .methodology-stats {
+    grid-template-columns: 1fr;
+  }
+}
